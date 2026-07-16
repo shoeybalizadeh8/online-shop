@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <title>online shop</title>
+</head>
+
+<body onload="getProductFromLocalStorage()">
+    <header class="header">
+        <img src="./images/header.gif" alt="banner" class="header__banner">
+        <div class="container">
+            <div class="top-header">
+                <div class="nav__toggle-icon">
+                    <div class="nav__toggle-line top__line"></div>
+                    <div class="nav__toggle-line mid__line"></div>
+                    <div class="nav__toggle-line bottom__line"></div>
+                </div>
+                <ul class="header-list">
+                    <li class="header-list__item">
+                        <a href="#" class="header-list__link">صفحه اصلی</a>
+                    </li>
+                    <li class="header-list__item">
+                        <a href="#" class="header-list__link">شگفت انگیزها</a>
+                    </li>
+                    <li class="header-list__item">
+                        <a href="#" class="header-list__link">سوپرمارکت</a>
+                    </li>
+                    <li class="header-list__item">
+                        <a href="#" class="header-list__link">پرفروش ترین ها</a>
+                    </li>
+                </ul>
+                <img src="./images/logo.svg" alt="logo" class="site-logo">
+
+            </div>
+            <div class="bottom-header">
+                <a href="#" class="signin"> ورود | ثبت نام </a>
+                <div class="basket-wrapper">
+                    <button class="basket-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="#fff" class="header-basket-btn__icon">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                        </svg>
+                        <p class="basket-count">0</p>
+                    </button>
+
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <img src="./images/hero.webp" alt="Hero banner" class="hero-img">
+        <div class="container">
+            <div class="see-more-section">
+                <p>محصولات برتر</p>
+                <a href="#" class="see-more">نمایش بیشتر</a>
+            </div>
+            <section class="wrapper">
+                <!-- Loaded From JS -->
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-caption">© توسعه داده شده با 💚 توسط شعیب علیزاده</p>
+                <ul class="footer-list">
+                    <li class="footer-list__item">
+                        <a href="#" class="footer-list__link">خانه</a>
+                    </li>
+                    <li class="footer-list__item">
+                        <a href="#" class="footer-list__link">محصولات</a>
+                    </li>
+                    <li class="footer-list__item">
+                        <a href="#" class="footer-list__link">پشتیبانی ۲۴/۷</a>
+                    </li>
+                    <li class="footer-list__item">
+                        <a href="#" class="footer-list__link">آدرس حضوری</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <div class="cover"></div>
+
+    <!---  Toast modal  --->
+
+    <div class="status-toast">
+        <p class="toast-content">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="toast-icon">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <span class="toast-title">محصول به سبد خرید اضافه شد</span>
+        </p>
+        <div class="progress">
+            <div class="progress-line"></div>
+        </div>
+    </div>
+
+    <div class="status-toast fail-toast">
+        <p class="toast-content fail-content">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                stroke="red" class="toast-icon fail-icon">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+
+            <span class="toast-title fail-title">محصول در سبد خرید شما موجود است!</span>
+        </p>
+        <div class="progress">
+            <div class="progress-line fail-progress-line"></div>
+        </div>
+    </div>
+
+    <!---  Basket Screen  --->
+
+    <div class="basket-screen">
+        <div class="basket">
+            <header class="basket-header">
+                <p>سبد خرید</p>
+                <button class="x-btn">x</button>
+            </header>
+            <main class="basket-main">
+                <div class="basket-item">
+                    <!-- Loaded From JS -->
+                </div>
+            </main>
+            <footer class="basket-footer">
+                <p>مبلغ کل: <span class="total-price">0</span></p>
+                <div class="basket-buttons">
+                    <button class="clear-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="#fff" class="clear-button__icon">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                        </svg>
+                        پاکسازی
+                    </button>
+                    <button class="complete-button">تکمیل خرید</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>

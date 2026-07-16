@@ -1,0 +1,19 @@
+@font-face {
+    font-family: "Sans";
+    src: url(../fonts/Sans-Regular.ttf), format(ttf);
+}
+
+@font-face {
+    font-family: "Sans Medium";
+    src: url(../fonts/Sans-Medium.ttf), format(ttf);
+}
+
+@font-face {
+    font-family: "Sans DemiBold";
+    src: url(../fonts/Sans-DemiBold.ttf), format(ttf);
+}
+
+@font-face {
+    font-family: "Sans Bold";
+    src: url(../fonts/Sans-Bold.ttf), format(ttf);
+}
